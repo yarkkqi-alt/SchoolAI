@@ -1,3 +1,4 @@
+
 name: Build SchoolAI APK
 
 on:
@@ -12,7 +13,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        
+
       - name: Extract Android project
         run: |
           unzip -o SchoolAI_Android_0514_Project.zip -d project
@@ -22,6 +23,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
         run: |
@@ -33,10 +37,3 @@ jobs:
         with:
           name: SchoolAI-APK
           path: project/SchoolAI_Android_051/app/build/outputs/apk/debug/*.apk
-
-        run: |
-          echo "=== ZIP CONTENTS ==="
-          unzip -l SchoolAI_Android_0514_Project.zip
-          echo "=== SEARCH GRADLE FILES ==="
-          find . -type f \( -name settings.gradle -o -name settings.gradle.kts -o -name build.gradle \)
-          
