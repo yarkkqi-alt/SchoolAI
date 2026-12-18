@@ -1,4 +1,3 @@
-
 name: Build SchoolAI APK
 
 on:
@@ -14,14 +13,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
       - name: Inspect project archive
         run: |
           echo "=== ZIP CONTENTS ==="
@@ -29,17 +20,3 @@ jobs:
           echo "=== SEARCH GRADLE FILES ==="
           find . -type f \( -name settings.gradle -o -name settings.gradle.kts -o -name build.gradle \)
           
-        run: |
-          unzip -o SchoolAI_Android_0514_Project.zip -d project
-          find project -name settings.gradle -o -name settings.gradle.kts
-
-      - name: Build APK
-        run: |
-          cd project
-          gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: SchoolAI-APK
-          path: '**/build/outputs/apk/debug/*.apk'
