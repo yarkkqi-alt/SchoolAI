@@ -12,8 +12,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        
+      - name: Extract Android project
+        run: |
+          unzip -o SchoolAI_Android_0514_Project.zip -d project
 
-      - name: Inspect project archive
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build APK
+        run: |
+          cd project/SchoolAI_Android_051
+          gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SchoolAI-APK
+          path: project/SchoolAI_Android_051/app/build/outputs/apk/debug/*.apk
+
         run: |
           echo "=== ZIP CONTENTS ==="
           unzip -l SchoolAI_Android_0514_Project.zip
