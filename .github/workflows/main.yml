@@ -22,7 +22,13 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Extract Android project
+      - name: Inspect project archive
+        run: |
+          echo "=== ZIP CONTENTS ==="
+          unzip -l SchoolAI_Android_0514_Project.zip
+          echo "=== SEARCH GRADLE FILES ==="
+          find . -type f \( -name settings.gradle -o -name settings.gradle.kts -o -name build.gradle \)
+          
         run: |
           unzip -o SchoolAI_Android_0514_Project.zip -d project
           find project -name settings.gradle -o -name settings.gradle.kts
